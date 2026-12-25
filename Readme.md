@@ -2,7 +2,7 @@
 An intellegent, Retrieval-Augmented Generation (RAG) application that allows users to upload multiple pdf's and asks content specific questions receiving accurate mostly, hallucination-free answers mostly in real-time.
 
 
-🔗 * LIVE DEMO : * [ ]
+🔗 * LIVE DEMO : * [https://mvgapp6canmvzlsjsviomg.streamlit.app/]
 
 ## 🚀 Features
 - * Multi-Document Support:* Process and query across multiple PDFs simultaneously.
