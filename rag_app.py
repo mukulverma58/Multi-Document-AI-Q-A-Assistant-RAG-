@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
@@ -8,13 +9,13 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 # --- UI Configuration ---
-st.set_page_config(page_title="RAG PDF Chatbot", page_icon="📄")
-st.title("📄 Chat with Your PDF (RAG App)")
+st.set_page_config(page_title="DocuMind :) ", page_icon="📄")
+st.title("📄 DocuMind : Grounded PDF Q&A (RAG)")
 st.write("Upload a PDF, and I will answer questions based ONLY on its content.")
 
 # --- LLM Initialization ---
 # Using Groq for ultra-low latency inference (openai/gpt -oss)
-import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -25,7 +26,7 @@ llm = ChatGroq(groq_api_key=GROQ_API_KEY, model_name="openai/gpt-oss-120b")
 # --- Document Processing Pipeline ---
 pdf_files = ["document.pdf", "document2.pdf"]
 
-if st.button("Load & Process PDFs"):
+if st.button("Build Knowledge Base"):
     with st.spinner("Reading PDFs and building Vector Database..."):
 
         documents = []
@@ -57,6 +58,8 @@ if st.button("Load & Process PDFs"):
             f"Success! Loaded {len(pdf_files)} PDFs "
             f"and processed {len(chunks)} chunks."
         )
+else:
+    st.warning("Please upload at least one pdf first. ")
 
 import time
 
@@ -64,9 +67,9 @@ if "vectorstore" in st.session_state:
     st.divider()
     user_question = st.text_input("What do you want to know from the PDF?")
     
-    if st.button("Ask"):
+    if st.button("Ask Questions"):
         if user_question:
-            with st.spinner("Searching document and generating answer..."):
+            with st.spinner("Searching document and getting you the answer..."):
                 start_time = time.time() 
                 
                 qa_chain = RetrievalQA.from_chain_type(
